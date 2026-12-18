@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arthur Chagas · Portfolio</title>
+<meta name="description" content="Computer Engineering student working with embedded systems, image and video processing, and networks.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #111a2e;
+    --line: #1f2a44;
+    --text: #e6edf6;
+    --muted: #93a1b8;
+    --accent: #22d3ee;
+    --accent2: #34d399;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 18, 32, .85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text); }
+  .brand img { width: 28px; height: 28px; border-radius: 50%; }
+  nav { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--text); text-decoration: none; }
+  .lang {
+    border: 1px solid var(--line); background: transparent; color: var(--text);
+    border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer;
+  }
+  .lang:hover { border-color: var(--accent); }
+
+  .hero { padding: 72px 0 56px; display: flex; align-items: center; gap: 36px; }
+  .hero img {
+    width: 140px; height: 140px; border-radius: 50%; flex-shrink: 0;
+    box-shadow: 0 0 0 3px var(--line), 0 0 40px rgba(34, 211, 238, .25);
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 40px; line-height: 1.15; }
+  .grad {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { margin: 0 0 18px; color: var(--muted); font-size: 18px; max-width: 560px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 15px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #06202a;
+  }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .btn svg { width: 18px; height: 18px; }
+
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 24px; margin: 0 0 20px; }
+  h2::before { content: "// "; color: var(--accent); font-family: ui-monospace, monospace; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 13px; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted); background: var(--panel);
+  }
+  .areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .area { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .area h3 { margin: 0 0 6px; font-size: 16px; }
+  .area p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px; display: flex; flex-direction: column; transition: border-color .15s, transform .15s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; flex-grow: 1; }
+  .card .chips { margin-bottom: 14px; }
+  .card .chip { font-size: 12px; }
+  .card a.more { font-size: 14px; font-weight: 600; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+  .skills h3 { margin: 0 0 10px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  [data-pt] { display: none; }
+  html[lang="pt-BR"] [data-pt] { display: revert; }
+  html[lang="pt-BR"] [data-en] { display: none; }
+
+  @media (max-width: 640px) {
+    .hero { flex-direction: column; text-align: center; padding: 48px 0 40px; gap: 20px; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .hero h1 { font-size: 32px; }
+    nav a { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="avatar.png" alt="">Arthur Chagas</a>
+    <nav>
+      <a href="#about"><span data-en>About</span><span data-pt>Sobre</span></a>
+      <a href="#projects"><span data-en>Projects</span><span data-pt>Projetos</span></a>
+      <a href="#skills"><span data-en>Skills</span><span data-pt>Habilidades</span></a>
+      <button class="lang" id="lang" type="button" aria-label="Switch language">PT</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <img src="avatar.png" alt="Zameister logo">
+    <div>
+      <h1><span data-en>Hi, I'm</span><span data-pt>Olá, eu sou o</span> <span class="grad">Arthur</span></h1>
+      <p data-en>Computer Engineering student building things across hardware and software: embedded systems, image and video processing, and networks.</p>
+      <p data-pt>Estudante de Engenharia de Computação, trabalhando entre hardware e software: sistemas embarcados, processamento de imagens e vídeo, e redes.</p>
+      <a class="btn" href="https://github.com/Zameister" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2><span data-en>Areas of interest</span><span data-pt>Áreas de interesse</span></h2>
+    <div class="areas">
+      <div class="area">
+        <h3><span data-en>Embedded systems</span><span data-pt>Sistemas embarcados</span></h3>
+        <p data-en>Microcontrollers (MSP430, ESP32), sensors, actuators and low-level C.</p>
+        <p data-pt>Microcontroladores (MSP430, ESP32), sensores, atuadores e C de baixo nível.</p>
+      </div>
+      <div class="area">
+        <h3><span data-en>Image &amp; video</span><span data-pt>Imagens e vídeo</span></h3>
+        <p data-en>Image processing algorithms and video quality assessment.</p>
+        <p data-pt>Algoritmos de processamento de imagens e avaliação de qualidade de vídeo.</p>
+      </div>
+      <div class="area">
+        <h3><span data-en>Networks</span><span data-pt>Redes</span></h3>
+        <p data-en>Physical and data link layers: line coding, modulation, framing and error control.</p>
+        <p data-pt>Camadas física e de enlace: codificação de linha, modulação, enquadramento e controle de erros.</p>
+      </div>
+      <div class="area">
+        <h3><span data-en>Software &amp; AI</span><span data-pt>Software e IA</span></h3>
+        <p data-en>Search systems, APIs and web apps, from C++ backends to Python ML pipelines.</p>
+        <p data-pt>Sistemas de busca, APIs e aplicações web, de backends em C++ a pipelines de ML em Python.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2><span data-en>Featured projects</span><span data-pt>Projetos em destaque</span></h2>
+    <div class="projects">
+
+      <article class="card">
+        <h3><span data-en>Semantic movie search</span><span data-pt>Busca semântica em filmes</span></h3>
+        <p data-en>RAG pipeline over ~42k movie plot summaries. Compares four retrieval methods (TF-IDF, Word2Vec, SBERT + FAISS, cross-encoder reranking) and answers questions with a local LLM, served through a FastAPI backend and a Streamlit app.</p>
+        <p data-pt>Pipeline RAG sobre cerca de 42 mil sinopses de filmes. Compara quatro métodos de busca (TF-IDF, Word2Vec, SBERT + FAISS e reranking com cross-encoder) e responde perguntas com um LLM local, servido por uma API em FastAPI e um app em Streamlit.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">SBERT</span><span class="chip">FAISS</span><span class="chip">FastAPI</span><span class="chip">RAG</span></div>
+        <a class="more" href="https://github.com/Zameister/PAA-busca-semantica" target="_blank" rel="noopener"><span data-en>View code →</span><span data-pt>Ver código →</span></a>
+      </article>
+
+      <article class="card">
+        <h3><span data-en>Network layer simulator</span><span data-pt>Simulador de camadas de rede</span></h3>
+        <p data-en>Simulates the physical and data link layers end to end: line coding and carrier modulation, framing, error detection (parity, checksum, CRC) and Hamming correction, with plots of the transmitted signal.</p>
+        <p data-pt>Simula de ponta a ponta as camadas física e de enlace: codificação de linha e modulação por portadora, enquadramento, detecção de erros (paridade, checksum, CRC) e correção com Hamming, com gráficos do sinal transmitido.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip"><span data-en>Networks</span><span data-pt>Redes</span></span><span class="chip">CRC</span><span class="chip">Hamming</span></div>
+        <a class="more" href="https://github.com/Zameister/TR1-trabalho-final" target="_blank" rel="noopener"><span data-en>View code →</span><span data-pt>Ver código →</span></a>
+      </article>
+
+      <article class="card">
+        <h3><span data-en>Single image haze removal</span><span data-pt>Remoção de neblina em imagens</span></h3>
+        <p data-en>Reproduction of the Dark Channel Prior paper (He, Sun and Tang, CVPR 2009): dark channel, atmospheric light, transmission estimation, soft-matting refinement and scene recovery.</p>
+        <p data-pt>Reprodução do artigo do Dark Channel Prior (He, Sun e Tang, CVPR 2009): canal escuro, luz atmosférica, estimativa da transmissão, refinamento por soft matting e recuperação da cena.</p>
+        <div class="chips"><span class="chip">MATLAB</span><span class="chip"><span data-en>Image processing</span><span data-pt>Processamento de imagens</span></span></div>
+        <a class="more" href="https://github.com/Zameister/IPI-trabalho-final" target="_blank" rel="noopener"><span data-en>View code →</span><span data-pt>Ver código →</span></a>
+      </article>
+
+      <article class="card">
+        <h3><span data-en>Automatic pet feeder</span><span data-pt>Alimentador automático de pets</span></h3>
+        <p data-en>Embedded feeder on an MSP430 microcontroller, driving a servo motor on a schedule kept by a real-time clock, with an LCD display.</p>
+        <p data-pt>Alimentador embarcado em um microcontrolador MSP430, que aciona um servo motor em horários marcados por um relógio de tempo real, com display LCD.</p>
+        <div class="chips"><span class="chip">C</span><span class="chip">MSP430</span><span class="chip">RTC</span><span class="chip"><span data-en>Embedded</span><span data-pt>Embarcados</span></span></div>
+        <a class="more" href="https://github.com/Zameister/AlimentadorAutomatico" target="_blank" rel="noopener"><span data-en>View code →</span><span data-pt>Ver código →</span></a>
+      </article>
+
+      <article class="card">
+        <h3><span data-en>Farmers' market shopping system</span><span data-pt>Sistema de compras em feiras</span></h3>
+        <p data-en>Web system to search products across farmers' markets, compare prices and compute distances. C++17 backend with its own HTTP server and REST API, HTML/JS frontend, 30 tests and 89% coverage.</p>
+        <p data-pt>Sistema web para buscar produtos em feiras, comparar preços e calcular distâncias. Backend em C++17 com servidor HTTP e API REST próprios, frontend em HTML/JS, 30 testes e 89% de cobertura.</p>
+        <div class="chips"><span class="chip">C++17</span><span class="chip">REST</span><span class="chip">JavaScript</span><span class="chip">gcov</span></div>
+        <a class="more" href="https://github.com/Zameister/sistema-compras-feiras" target="_blank" rel="noopener"><span data-en>View code →</span><span data-pt>Ver código →</span></a>
+      </article>
+
+      <article class="card">
+        <h3>Futuro Programado</h3>
+        <p data-en>Website for an outreach project that teaches programming through gamification and an automated irrigated garden.</p>
+        <p data-pt>Site de um projeto de extensão que ensina programação com gamificação e uma horta com irrigação automatizada.</p>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+        <a class="more" href="https://github.com/Zameister/futuro-programado" target="_blank" rel="noopener"><span data-en>View code →</span><span data-pt>Ver código →</span></a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2><span data-en>Skills</span><span data-pt>Habilidades</span></h2>
+    <div class="skills">
+      <div>
+        <h3><span data-en>Languages</span><span data-pt>Linguagens</span></h3>
+        <div class="chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">Python</span><span class="chip">MATLAB</span><span class="chip">JavaScript</span></div>
+      </div>
+      <div>
+        <h3><span data-en>Hardware</span><span data-pt>Hardware</span></h3>
+        <div class="chips"><span class="chip">MSP430</span><span class="chip">ESP32</span><span class="chip"><span data-en>Sensors</span><span data-pt>Sensores</span></span></div>
+      </div>
+      <div>
+        <h3><span data-en>Tools</span><span data-pt>Ferramentas</span></h3>
+        <div class="chips"><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">Make</span><span class="chip">FastAPI</span><span class="chip">LaTeX</span></div>
+      </div>
+      <div>
+        <h3><span data-en>Spoken languages</span><span data-pt>Idiomas</span></h3>
+        <div class="chips">
+          <span class="chip"><span data-en>Portuguese (native)</span><span data-pt>Português (nativo)</span></span>
+          <span class="chip"><span data-en>Spanish (fluent)</span><span data-pt>Espanhol (fluente)</span></span>
+          <span class="chip"><span data-en>English</span><span data-pt>Inglês</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Arthur Chagas</span>
+    <a href="https://github.com/Zameister" target="_blank" rel="noopener">github.com/Zameister</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('lang');
+    function set(lang) {
+      root.lang = lang;
+      btn.textContent = lang === 'en' ? 'PT' : 'EN';
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (!saved && (navigator.language || '').toLowerCase().indexOf('pt') === 0) saved = 'pt-BR';
+    set(saved === 'pt-BR' ? 'pt-BR' : 'en');
+    btn.addEventListener('click', function () { set(root.lang === 'en' ? 'pt-BR' : 'en'); });
+  })();
+</script>
+</body>
+</html>
